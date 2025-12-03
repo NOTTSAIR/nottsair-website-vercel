@@ -1,0 +1,140 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&display=swap');
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: var(--header-background);
+    backdrop-filter: blur(16px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transform: translateY(-100%);
+}
+
+.header.shadow {
+    box-shadow: 0 25px 50px -12px var(--shadow);
+    transform: translateY(0);
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--bg-secondary);
+    letter-spacing: -0.025em;
+}
+
+.gradient-text {
+    background: linear-gradient(90deg, var(--dark-red), var(--red)); 
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+
+
+.nav-link {
+    text-decoration: none;
+    color: var(--bg-secondary);
+    transition: color 0.3s ease;
+    font-family: 'Roboto Flex', sans-serif; 
+    display: flex; 
+    align-items: center;
+}
+
+
+.nav-link:hover {
+    color: var(--dark-red);
+}
+
+.cta-button {
+    padding: 8px 16px;
+    border-radius: 6px;
+    background: linear-gradient(90deg, var(--dark-red), var(--red));
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+    transition: opacity 0.3s ease;
+}
+
+.cta-button:hover {
+    opacity: 0.9;
+}
+
+
+.social-links {
+    height: 40px;       
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+   
+}
+
+.mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--bg-secondary);
+    cursor: pointer;
+    z-index: 1001;
+}
+
+.mobile-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: var(--header-background);
+    backdrop-filter: blur(16px);
+    border-top: 1px solid var(--border-primary);
+    box-shadow: 0 25px 50px -12px var(--shadow);
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.mobile-menu.open {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.mobile-menu-item {
+    display: block;
+    text-align: center;
+    padding: 12px 24px;
+    color: var(--bg-secondary);
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.mobile-menu-item:hover {
+    background-color: var(--mobile-hover);
+}
+
+
+@media (max-width: 768px) {
+    .nav {
+        display: none;
+    }
+
+    .mobile-menu-btn {
+        display: block;
+    }
+}
